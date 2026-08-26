@@ -1,39 +1,69 @@
 /* Home Section */
 #home {
     height: 100vh;
-    background: #333; /* url('background.jpg') no-repeat center center/cover; */
-    color: #fff;
+    background-color: transparent; /* Let background glow drift underneath */
+    color: var(--text-primary);
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
+    position: relative;
+    padding: 0 20px;
 }
 
 #home h1 {
-    font-size: 3.5rem;
+    font-size: 3.8rem;
+    font-weight: 800;
     margin-bottom: 1rem;
+    font-family: var(--font-heading);
+    letter-spacing: -1px;
 }
 
 #home h2 {
-    font-size: 2rem;
+    font-size: 1.8rem;
+    font-weight: 500;
     margin-bottom: 1.5rem;
+    color: var(--text-secondary);
 }
 
 #home p {
     font-size: 1.2rem;
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--text-secondary);
 }
 
 .cta-button {
-    background-color: #FF6347;
+    background: var(--accent-gradient);
     color: #fff;
-    padding: 10px 30px;
+    padding: 14px 35px;
     text-decoration: none;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
     border-radius: 50px;
-    transition: background-color 0.3s ease-in-out;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(255, 99, 71, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .cta-button:hover {
-    background-color: #ff4f33;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 99, 71, 0.6);
+}
+
+/* Responsive adjustments for Home */
+@media (max-width: 768px) {
+    #home h1 {
+        font-size: 2.8rem;
+    }
+
+    #home h2 {
+        font-size: 1.4rem;
+    }
+
+    #home p {
+        font-size: 1rem;
+    }
 }

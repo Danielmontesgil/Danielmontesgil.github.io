@@ -1,50 +1,111 @@
 /* Projects Section */
 #projects {
-    background-color: #fff;
-    padding: 50px 20px;
+    background-color: transparent;
+    padding: 80px 20px;
     text-align: center;
+    position: relative;
 }
 
 #projects h2 {
-    font-size: 2.5rem;
-    margin-bottom: 40px;
-    color: #333;
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+    font-family: var(--font-heading);
+    letter-spacing: -1px;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
 }
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 .project-card {
-    background: #f4f4f4;
-    border-radius: 8px;
-    padding: 15px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                border-color 0.3s ease, 
+                background-color 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
 }
 
 .project-card img {
-    width: 200px;  /* Esto ajustará la imagen para que ocupe el ancho completo del contenedor */
-    height: 200px; /* Mantiene la proporción original de la imagen */
-    object-fit: contain; /* Esto asegura que la imagen se ajuste sin recortar */
-    border-radius: 15px; /* Bordes redondeados */
-    margin-bottom: 5px; /* Un poco de espacio entre la imagen y el título */
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
 }
 
 .project-card h3 {
-    font-size: 1.5rem;
-    margin-top: 15px;
-    color: #333;
+    font-size: 1.4rem;
+    font-weight: 600;
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+}
+
+/* Container de las etiquetas de tecnologías */
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto; /* Empuja las etiquetas al fondo del contenedor */
+}
+
+.project-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 4px 10px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
 }
 
 .project-card:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: var(--card-hover-border);
+    box-shadow: 0 12px 40px rgba(255, 99, 71, 0.15);
+}
+
+.project-card:hover img {
     transform: scale(1.05);
-    background-color: #e0e0e0;
-    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.project-card:hover h3 {
+    color: var(--accent);
+}
+
+.project-card:hover .project-tag {
+    border-color: rgba(255, 99, 71, 0.2);
+    background: rgba(255, 99, 71, 0.05);
+    color: var(--text-primary);
 }
 
 /* Animaciones */
@@ -61,12 +122,12 @@
 
 /* Animación para las secciones generales */
 .animated.fade-in-up-section {
-    animation: fadeInUp 0.5s forwards;
+    animation: fadeInUp 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
 }
 
 /* Animación para las tarjetas de proyectos */
 .project-card.fade-in-up-card {
-    animation: fadeInUp 0.5s forwards;
+    animation: fadeInUp 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
 }
 
 .project-card:nth-child(1) { animation-delay: 0.1s; }

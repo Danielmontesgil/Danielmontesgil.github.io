@@ -3,7 +3,7 @@
 /* Móviles pequeños hasta tablets pequeñas (max-width 480px) */
 @media (max-width: 480px) {
     #home h1 {
-        font-size: 2rem;
+        font-size: 2.2rem;
     }
 
     #home h2 {
@@ -11,106 +11,112 @@
     }
 
     #home p {
-        font-size: 0.9rem;
+        font-size: 0.95rem;
     }
 
     #projects h2 {
-        font-size: 2rem;
-        margin-bottom: 20px;
+        font-size: 2.2rem;
+        margin-bottom: 30px;
     }
 
     .project-card {
-        width: 100%; /* Hacer que la tarjeta ocupe todo el ancho de la pantalla */
-        margin: 10px auto; /* Centramos la tarjeta */
-        box-sizing: border-box; /* Aseguramos que el padding se incluya en el tamaño total de la tarjeta */
+        width: 100%;
+        margin: 10px auto;
+        box-sizing: border-box;
     }
 
     .project-card img {
-        width: 100%; /* La imagen ocupará todo el ancho disponible */
-        height: auto; /* Mantener la proporción de la imagen */
+        width: 100%;
+        height: auto;
     }
 
     .project-card h3 {
-        font-size: 1.2rem;
+        font-size: 1.25rem;
         margin-top: 15px;
-        color: #333;
-    }
-    
-    .project-card p {
-        margin: 10px 0;
-        font-size: 0.8rem;
-        color: #666;
+        color: var(--text-primary);
     }
 
     .project-grid {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 15px; /* Espacio entre las tarjetas */
+        gap: 20px;
     }
 
-    /* Estilos para el modal */
+    /* Estilos para el modal en móvil */
     .modal-content {
-        padding: 15px; /* Reducir el padding en móviles */
-        max-height: 80vh; /* Altura máxima para el modal en móviles */
+        padding: 20px;
+        max-height: 85vh;
+        width: 95%;
     }
 
     .modal-title {
-        font-size: 1.5rem; /* Ajustar tamaño del título */
+        font-size: 1.5rem;
     }
 
     #modalProjectDescription {
-        font-size: 0.9rem; /* Ajustar tamaño de la descripción */
+        font-size: 0.9rem;
     }
 
     .modal-section h4 {
-        font-size: 1.2rem; /* Ajustar tamaño de encabezados de secciones */
-        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);  /* Sombra sutil para darle algo de profundidad */
-        padding: 10px 15px;
-        border-radius: 8px;  /* Un poco de borde redondeado para hacer que parezca un botón */
-        text-decoration: underline; /* Dejamos la subrayado al pasar el ratón en pantallas grandes */
+        font-size: 1.1rem;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 12px 15px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .modal-section h4::after {
+        content: "▾";
+        font-size: 0.9rem;
+        color: var(--accent);
     }
 
     .gallery-container {
-        max-width: 200px;
+        max-width: 100%;
     }
 
     .gallery-slides img {
-        max-width: 200px; /* Limita el tamaño máximo de las imágenes */
+        max-width: 100%;
     }
 
     .prev-btn, .next-btn {
         padding: 5px;
-        min-width: 30px; 
-        min-height: 30px;
+        min-width: 36px; 
+        min-height: 36px;
     }
 
-    /* Colocamos los botones en los laterales del contenedor del modal */
     .prev-btn {
-        left: -5px; /* Ajusta el margen izquierdo según sea necesario */
+        left: -15px;
     }
 
     .next-btn {
-        right: -5px; /* Ajusta el margen derecho según sea necesario */
+        right: -15px;
     }
 
     .responsibilities-list li {
-        font-size: 0.9rem; /* Ajustar tamaño de texto de las responsabilidades */
+        font-size: 0.88rem;
     }
 
     .tech-logos img {
-        width: 30px; /* Reducir tamaño de logos */
+        width: 28px;
+        height: 28px;
     }
 }
 
 /* Tablets pequeñas (481px a 768px) */
 @media (min-width: 481px) and (max-width: 768px) {
     #home h1 {
-        font-size: 2.5rem;
+        font-size: 2.8rem;
     }
 
     #home h2 {
-        font-size: 1.5rem;
+        font-size: 1.4rem;
     }
 
     #home p {
@@ -118,168 +124,141 @@
     }
 
     .modal-content {
-        max-height: 80vh; /* Altura máxima para el modal en móviles */
+        max-height: 85vh;
+        width: 90%;
     }
 
     .cta-button {
         font-size: 1rem;
-        padding: 8px 20px;
+        padding: 12px 28px;
     }
 
     .modal-section h4 {
-        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);  /* Sombra sutil para darle algo de profundidad */
-        padding: 10px 15px;
-        border-radius: 8px;  /* Un poco de borde redondeado para hacer que parezca un botón */
-        text-decoration: underline; /* Dejamos la subrayado al pasar el ratón en pantallas grandes */
+        font-size: 1.15rem;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 12px 15px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .modal-section h4::after {
+        content: "▾";
+        font-size: 0.9rem;
+        color: var(--accent);
     }
 
     .gallery-container {
-        max-width: 240px;
+        max-width: 100%;
     }
 
     .gallery-slides img {
-        max-width: 240px; /* Limita el tamaño máximo de las imágenes */
+        max-width: 100%;
     }
 
-    /* Botones de navegación */
     .prev-btn, .next-btn {
         padding: 5px;
-        min-width: 30px; 
-        min-height: 30px;
+        min-width: 36px; 
+        min-height: 36px;
     }
 
-    /* Colocamos los botones en los laterales del contenedor del modal */
     .prev-btn {
-        left: 15px; /* Ajusta el margen izquierdo según sea necesario */
+        left: -15px;
     }
 
     .next-btn {
-        right: 15px; /* Ajusta el margen derecho según sea necesario */
+        right: -15px;
     }
 
-    /* Aumentar el tamaño del texto dentro de los botones */
-    .prev-btn:before, .next-btn:before {
-        font-size: 1rem; /* Aumenta el tamaño del ícono de flecha si es necesario */
-    }
-
-    .modal-section h4:active {
-        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.15); /* Un pequeño cambio al hacer clic para darle sensación de interactividad */
-    }
-
-    /* Ocultar la lista de responsabilidades inicialmente */
     .responsibilities-list {
         display: none;
+        margin-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+        padding-top: 15px;
     }
 }
 
 /* Tablets medianas a grandes (769px a 1024px) */
 @media (min-width: 769px) and (max-width: 1024px) {
-    /* Ocultar la lista de responsabilidades inicialmente */
     .responsibilities-list {
         display: none;
+        margin-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+        padding-top: 15px;
     }
 
     .modal-section h4 {
-        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);  /* Sombra sutil para darle algo de profundidad */
-        padding: 10px 15px;
-        border-radius: 8px;  /* Un poco de borde redondeado para hacer que parezca un botón */
-        text-decoration: underline; /* Dejamos la subrayado al pasar el ratón en pantallas grandes */
+        font-size: 1.2rem;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 12px 15px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .modal-section h4::after {
+        content: "▾";
+        font-size: 0.9rem;
+        color: var(--accent);
     }
 
     .gallery-container {
-        max-width: 500px;
+        max-width: 100%;
     }
 
     .gallery-slides img {
-        max-width: 500px; /* Limita el tamaño máximo de las imágenes */
+        max-width: 100%;
     }
 
-    /* Botones de navegación */
     .prev-btn, .next-btn {
         padding: 5px;
         min-width: 40px; 
         min-height: 40px;
     }
 
-    /* Colocamos los botones en los laterales del contenedor del modal */
     .prev-btn {
-        left: 40px; /* Ajusta el margen izquierdo según sea necesario */
+        left: -20px;
     }
 
     .next-btn {
-        right: 40px; /* Ajusta el margen derecho según sea necesario */
+        right: -20px;
     }
 }
 
 /* Tablets grandes y pantallas medianas-grandes (1025px a 1280px) */
 @media (min-width: 1025px) and (max-width: 1280px) {
-    #home h1 {
-        font-size: 3.5rem; /* Reducido desde 4.5rem */
-    }
-
-    #home h2 {
-        font-size: 2.5rem; /* Reducido desde 3.5rem */
-    }
-
-    #home p {
-        font-size: 1.5rem; /* Reducido desde 2rem */
-    }
-
-    /* Estilos para el modal */
-    .modal-title {
-        font-size: 2rem; /* Aumentar el tamaño del título en el modal */
-    }
-
-    #modalProjectDescription {
-        font-size: 1.2rem; /* Aumentar tamaño del texto en el modal */
-    }
-
-    .modal-section h4 {
-        font-size: 1.6rem; /* Aumentar tamaño de encabezados en secciones del modal */
-    }
-
-    .responsibilities-list li {
-        font-size: 1.2rem; /* Aumentar tamaño del texto de las responsabilidades */
-    }
-
-    .cta-button {
-        font-size: 1.2rem;
-        padding: 10px 25px;
-    }
-
     .gallery-container {
-        max-width: 600px;
+        max-width: 100%;
     }
 
     .gallery-slides img {
-        max-width: 600px; /* Limita el tamaño máximo de las imágenes */
+        max-width: 100%;
     }
 
-    /* Botones de navegación */
-    .prev-btn, .next-btn {
-        padding: 8px;
-        min-width: 50px; 
-        min-height: 50px;
-    }
-
-    /* Colocamos los botones en los laterales del contenedor del modal */
     .prev-btn {
-        left: 20px; /* Ajusta el margen izquierdo según sea necesario */
+        left: -20px;
     }
 
     .next-btn {
-        right: 20px; /* Ajusta el margen derecho según sea necesario */
+        right: -20px;
     }
 }
-
 
 /* A partir de 1280px (pantallas de escritorio grandes) */
 @media (min-width: 1281px) {
     .gallery-container {
-        max-width: 450px;
+        max-width: 100%;
     }
 
     .gallery-slides img {
-        max-width: 450px; /* Ajuste para pantallas grandes de escritorio */
+        max-width: 100%;
     }
 }

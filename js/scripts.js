@@ -107,6 +107,20 @@ function loadProjects() {
                     imgElement.alt = projectData.title;
                     titleElement.innerText = projectData.title;
 
+                    // Rellenar etiquetas de tecnologías en la tarjeta
+                    const tagsContainer = card.querySelector('.project-tags');
+                    if (tagsContainer) {
+                        tagsContainer.innerHTML = '';
+                        // Tomamos un máximo de 3 herramientas representativas
+                        const displayTools = projectData.tools.slice(0, 3);
+                        displayTools.forEach(tool => {
+                            const badge = document.createElement('span');
+                            badge.classList.add('project-tag');
+                            badge.innerText = tool.name;
+                            tagsContainer.appendChild(badge);
+                        });
+                    }
+
                     // Asignar evento para abrir el modal al hacer clic en la tarjeta
                     card.onclick = function() {
                         openModal(projectData);
