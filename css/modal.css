@@ -34,6 +34,7 @@
     transition: opacity 0.4s ease, transform 0.4s ease;
     overflow-y: auto;
     max-height: 80vh;
+    position: relative;
 }
 
 .modal.show .modal-content {
@@ -235,4 +236,22 @@
 /* Clase para bloquear el scroll */
 .no-scroll {
     overflow: hidden;
+}
+
+/* Botón para cerrar el modal */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    z-index: 100;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #333;
 }

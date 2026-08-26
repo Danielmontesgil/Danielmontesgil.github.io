@@ -9,6 +9,18 @@
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Daniel Montes Gil</a>
+            <nav class="navbar">
+                <a href="#home">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About Me</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
     <section id="home">
         <div class="container">
             <h1>Daniel Montes Gil</h1>
@@ -56,6 +68,8 @@
     </section>
     <div id="projectModal" class="modal">
         <div class="modal-content">
+            <!-- Botón para cerrar el modal -->
+            <span class="close-btn" onclick="closeModal()">&times;</span>
             <!-- Cabecera del modal con título centrado -->
             <div class="modal-header">
                 <h3 id="modalProjectTitle" class="modal-title"></h3>
