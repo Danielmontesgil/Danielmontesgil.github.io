@@ -1,0 +1,9 @@
+# Local AI agent configuration (personal)
+.agents/
+AGENTS.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

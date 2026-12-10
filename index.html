@@ -1,160 +1,383 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Daniel Montes Gil | Video Game Developer</title>
-    <link rel="icon" type="image/jpg" href="src/icons/damogi-logo.jpg">
+    <meta name="description" content="Daniel Montes Gil — Software Engineer (C# / .NET, Backend, Internal Tooling, PostgreSQL, Docker, AWS). Based in Germany.">
+    <meta property="og:title" content="Daniel Montes Gil | Software Engineer (C# / .NET)">
+    <meta property="og:description" content="7+ years building C#/.NET systems, internal developer tools, CI/CD pipelines, and cloud-ready .NET 9 backend services.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://danielmontesgil.github.io">
+    <title>Daniel Montes Gil | Software Engineer · C# / .NET</title>
+    <link rel="icon" type="image/svg+xml" href="src/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-    <!-- Círculos decorativos de fondo -->
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="bg-glow bg-glow-2"></div>
-    <div class="bg-glow bg-glow-3"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
 
-    <header class="header">
-        <div class="container nav-container">
-            <a href="#home" class="logo">Daniel Montes Gil</a>
-            <nav class="navbar">
-                <a href="#home">Home</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>Daniel Montes Gil</span>
+            </a>
+
+            <nav class="nav" id="mainNav" aria-label="Primary">
+                <a href="#featured">JobPulse-AI</a>
+                <a href="#experience">Experience</a>
+                <a href="#stack">Tech Stack</a>
                 <a href="#projects">Projects</a>
-                <a href="#about">About Me</a>
                 <a href="#contact">Contact</a>
             </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle Light / Dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <a href="src/docs/Daniel_Montes_Gil_CV.pdf" class="btn btn-sm btn-outline" download="Daniel_Montes_Gil_CV.pdf">CV (PDF)</a>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <section id="home">
-        <div class="container">
-            <h1>Daniel Montes Gil</h1>
-            <h2>Video Game Developer | C#, Unity, C++, Unreal Engine</h2>
-            <p>Creating immersive and engaging gaming experiences.</p>
-            <a href="#projects" class="cta-button">See My Work</a>
-        </div>
-    </section>
-    <section id="projects" class="animated">
-        <div class="container">
-            <h2>Projects and Relevant Experience</h2>
-            <div class="project-grid">
-                <!-- Project 1 -->
-                <div class="project-card" data-id="0">
-                    <img src="" alt="Project Image">
-                    <h3></h3>
-                    <div class="project-tags"></div>
+    <main id="top">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container">
+                <div class="status-pill reveal">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <span>Based in Emmendingen, Germany · Open to Remote Germany / EU &amp; Hybrid BW</span>
                 </div>
-                <!-- Project 2 -->
-                <div class="project-card" data-id="1">
-                    <img src="" alt="Project Image">
-                    <h3></h3>
-                    <div class="project-tags"></div>
+
+                <h1 class="hero-title reveal">
+                    Daniel Montes Gil
+                </h1>
+                <p class="hero-role reveal">
+                    Software Engineer · <span class="accent">C# / .NET</span> · Backend, Internal Tooling &amp; Cloud
+                </p>
+                <p class="hero-summary reveal">
+                    7+ years designing maintainable C#/.NET systems, internal developer tools (used by 23+ studios at Zynga), and CI/CD pipelines.
+                    Building cloud-ready <strong>.NET 9</strong> backend services, <strong>PostgreSQL</strong> data models, <strong>Docker</strong> deployments on Linux, and practical applied-AI workflows.
+                </p>
+
+                <div class="hero-cta reveal">
+                    <a href="#featured" class="btn btn-primary">Explore JobPulse-AI</a>
+                    <a href="src/docs/Daniel_Montes_Gil_CV.pdf" class="btn btn-secondary" download="Daniel_Montes_Gil_CV.pdf">Download CV</a>
+                    <a href="https://github.com/Danielmontesgil" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/danielmontesgil/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
                 </div>
-                <!-- Project 3 -->
-                <div class="project-card" data-id="2">
-                    <img src="" alt="Project Image">
-                    <h3></h3>
-                    <div class="project-tags"></div>
-                </div>
-                <!-- Project 4 -->
-                <div class="project-card" data-id="3">
-                    <img src="" alt="Project Image">
-                    <h3></h3>
-                    <div class="project-tags"></div>
-                </div>
-                <!-- Project 5 -->
-                <div class="project-card" data-id="4">
-                    <img src="" alt="Project Image">
-                    <h3></h3>
-                    <div class="project-tags"></div>
-                </div>
-                <!-- Project 6 -->
-                <!-- <div class="project-card" data-id="5">
-                    <img src="" alt="Project Image">
-                    <h3></h3>
-                </div> -->
             </div>
-        </div>
-    </section>
-    <div id="projectModal" class="modal">
-        <div class="modal-content">
-            <!-- Botón para cerrar el modal -->
-            <span class="close-btn" onclick="closeModal()">&times;</span>
-            <!-- Cabecera del modal con título centrado -->
-            <div class="modal-header">
-                <h3 id="modalProjectTitle" class="modal-title"></h3>
+        </section>
+
+        <!-- FEATURED CASE STUDY: JOBPULSE-AI -->
+        <section id="featured" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Featured Backend Case Study</span>
+                    <h2>JobPulse-AI</h2>
+                    <p class="section-subtitle">
+                        A self-hosted and cloud-ready <strong>.NET 9</strong> backend &amp; applied-AI job radar that ingests postings from multiple public APIs, filters noise at zero token cost, ranks matches with Gemini, and pushes real-time Discord alerts.
+                    </p>
+                </div>
+
+                <article class="case-study reveal">
+                    <div class="case-study-top">
+                        <div class="badge-row">
+                            <span class="badge badge-accent">.NET 9 Minimal API</span>
+                            <span class="badge">PostgreSQL 16 + EF Core</span>
+                            <span class="badge">Docker / ARM64</span>
+                            <span class="badge">AWS ECS Fargate &amp; RDS</span>
+                            <span class="badge">Google Gemini JSON</span>
+                            <span class="badge">25 xUnit Tests</span>
+                        </div>
+                        <a href="https://github.com/Danielmontesgil/JobPulse-AI" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                            View Source on GitHub ↗
+                        </a>
+                    </div>
+
+                    <!-- Architecture Pipeline Diagram -->
+                    <div class="arch-diagram" aria-label="JobPulse-AI System Architecture">
+                        <div class="arch-label">System Architecture · PeriodicTimer BackgroundService (24/7)</div>
+                        <div class="arch-flow">
+                            <div class="arch-node">
+                                <span class="arch-step">01 · INGEST</span>
+                                <strong>IJobSource Providers</strong>
+                                <p>Arbeitnow · Remotive · Himalayas<br>Typed HttpClients + SQL dedup</p>
+                            </div>
+                            <div class="arch-arrow" aria-hidden="true">→</div>
+                            <div class="arch-node">
+                                <span class="arch-step">02 · PRE-FILTER</span>
+                                <strong>RegexTechJobFilter</strong>
+                                <p>Keywords + ExcludeKeywords<br>~90% noise cut at 0 tokens</p>
+                            </div>
+                            <div class="arch-arrow" aria-hidden="true">→</div>
+                            <div class="arch-node">
+                                <span class="arch-step">03 · CLASSIFY</span>
+                                <strong>GeminiJobClassifier</strong>
+                                <p>system_instruction + rubric<br>Polly retries + 3-attempt cap</p>
+                            </div>
+                            <div class="arch-arrow" aria-hidden="true">→</div>
+                            <div class="arch-node">
+                                <span class="arch-step">04 · PERSIST &amp; NOTIFY</span>
+                                <strong>PostgreSQL → Discord</strong>
+                                <p>Partial/Composite Indexes<br>Idempotent Webhook alerts</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-grid">
+                        <div class="case-card">
+                            <h3>Database &amp; Data Modeling</h3>
+                            <ul>
+                                <li>Code-first <strong>EF Core</strong> migrations with composite <code>UNIQUE (Source, ExternalId)</code> deduplication.</li>
+                                <li>Targeted PostgreSQL <strong>partial indexes</strong> (<code>ClassifiedAt IS NULL</code>, <code>NotifiedAt IS NULL</code>) and composite <code>(MatchScore, PublishedAt)</code> index.</li>
+                                <li>SQL-filtered ingestion checks and lightweight <code>JobSummaryDto</code> projections with <code>AsNoTracking()</code>.</li>
+                            </ul>
+                        </div>
+                        <div class="case-card">
+                            <h3>Security &amp; Production Hardening</h3>
+                            <ul>
+                                <li>Fail-closed <strong><code>X-Api-Key</code> Endpoint Filter</strong> using <code>CryptographicOperations.FixedTimeEquals</code> on all <code>POST</code> routes.</li>
+                                <li>Prompt-injection isolation via Gemini <code>system_instruction</code> + <code>&lt;job_posting&gt;</code> delimiters; strict HTTPS Discord URL validation &amp; <code>allowed_mentions</code> disabled.</li>
+                                <li>Multi-stage non-root <code>Dockerfile</code> (<code>USER app</code>), private-network Postgres with <code>pg_isready</code> healthcheck, and least-privilege GitHub Actions CI.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
             </div>
-            <!-- Galería de imágenes del proyecto -->
-            <div id="modalGallery" class="modal-gallery">
-                <div class="gallery-container">
-                    <div class="gallery-slides">
-                        <!-- Aquí se agregarán las imágenes dinámicamente -->
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Career Timeline</span>
+                    <h2>Experience &amp; Impact</h2>
+                    <p class="section-subtitle">
+                        7+ years shipping reliable C#/.NET software, internal developer tools, and automated pipelines across global engineering teams.
+                    </p>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline-item timeline-primary reveal">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">Jul 2022 – Present</span>
+                            <span class="timeline-location">Emmendingen, Germany</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Software Engineer <span class="muted">· Zynga – Globant</span></h3>
+                            <ul>
+                                <li>Architected and shipped a new distribution feature for <strong>Zynga's core SDK (ZDK)</strong>, increasing package adoption by <strong>50%</strong> across 23+ studios (including SocialPoint) and cutting installation time by <strong>50%</strong>.</li>
+                                <li>Engineered a <strong>Python + Jenkins CI/CD pipeline</strong> automating UPM packaging and Steam builds, accelerating releases by <strong>40%</strong> and reducing build failure rates.</li>
+                                <li>Built the <strong>Age Gate</strong> regulatory compliance package (UK, Australia, Texas) deployed across 23+ live titles.</li>
+                                <li>Reviewed and documented <strong>C++</strong> Core Engine components and internal tools for cross-platform maintenance.</li>
+                                <li>Designed a reflection-based fix preserving memory profiling after an engine upgrade, and expanded unit test coverage from <strong>90% to 95%</strong> using AI-assisted workflows.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <div class="timeline-compact-grid reveal">
+                        <article class="compact-role">
+                            <span class="timeline-date">Feb 2022 – Jul 2022 · Medellín, Colombia</span>
+                            <h3>Software Engineer <span class="muted">· Globant</span></h3>
+                            <p>Integrated XR Toolkit, Photon multiplayer networking, 3D WebView, and PlayFab backend services for a collaborative VR application.</p>
+                        </article>
+                        <article class="compact-role">
+                            <span class="timeline-date">Jul 2021 – Jan 2022 · Medellín, Colombia</span>
+                            <h3>Unity Developer <span class="muted">· Glu Mobile – Globant</span></h3>
+                            <p>Decoupled reward systems and UI flows; streamlined review workflows by 20%, speeding up feature releases by 5%.</p>
+                        </article>
+                        <article class="compact-role">
+                            <span class="timeline-date">May 2020 – Dec 2020 · Medellín, Colombia</span>
+                            <h3>Junior Unity Developer <span class="muted">· Wizard Fun Factory</span></h3>
+                            <p>Built local data persistence and progress synchronization systems alongside tournament/reward integrations (+7% retention).</p>
+                        </article>
+                        <article class="compact-role">
+                            <span class="timeline-date">Feb 2019 – May 2020 · Visby, Sweden</span>
+                            <h3>Junior Unity Developer <span class="muted">· Three Gates AB</span></h3>
+                            <p>Implemented server-side cloud scripting via PlayFab for secure data analysis and real-time multiplayer state validation.</p>
+                        </article>
                     </div>
                 </div>
-                <button class="prev-btn" onclick="moveSlide(-1)">&#10094;</button>
-                <button class="next-btn" onclick="moveSlide(1)">&#10095;</button>
             </div>
-            <!-- Cuerpo del modal con descripción y responsabilidades -->
-            <div class="modal-body">
-                <!-- Descripción del proyecto -->
-                <div class="modal-section">
-                    <p id="modalProjectDescription"></p>
+        </section>
+
+        <!-- CORE TECH STACK -->
+        <section id="stack" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Capabilities</span>
+                    <h2>Core Tech Stack</h2>
                 </div>
-                <!-- Responsabilidades (sin colapsar, siempre visibles) -->
-                <div class="modal-section" id="modalResponsibilitiesSection">
-                    <h4>Responsibilities</h4>
-                    <ul class="responsibilities-list" id="modalResponsibilities">
-                        <!-- Aquí se agregarán las responsabilidades -->
-                    </ul>
-                </div>                
-                <!-- Logos de tecnologías usadas -->
-                <div id="modalTechLogos" class="tech-logos"></div>
-            </div>
-            <!-- Pie de página con enlace al proyecto -->
-            <div id="modalLinkContainer" class="modal-footer">
-                <a id="modalProjectLink" class="project-link" target="_blank">View Project</a>
-            </div>
-        </div>
-    </div>
-    <section id="about" class="animated">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <p>
-                    With over five years of experience in software development, I have effectively collaborated with multi-disciplinary game teams on various projects.
-                    Proficient in C#, Unity 3D, C++, and Unreal Engine, I have a proven track record in developing, optimizing, and debugging complex applications.
-                    My expertise extends to agile methodologies and version control systems, including Git and PlasticSCM.<br><br>
 
-                    I also possess hands-on experience with Jenkins for continuous integration and delivery, which has significantly enhanced workflow efficiency.
-                    At Globant, I demonstrated my problem-solving skills by architecting and implementing a reflection-based solution to maintain Unity's memory profiler package after an update.
-                    This initiative involved integrating unit tests to ensure data consistency, underscoring my commitment to delivering reliable software.<br><br>
+                <div class="stack-grid">
+                    <div class="stack-card reveal">
+                        <span class="stack-kicker">01</span>
+                        <h3>Backend &amp; Databases</h3>
+                        <div class="pill-list">
+                            <span>C# / .NET 9</span>
+                            <span>ASP.NET Core Minimal APIs</span>
+                            <span>Entity Framework Core</span>
+                            <span>PostgreSQL</span>
+                            <span>SQL &amp; Indexing</span>
+                            <span>REST APIs</span>
+                            <span>PlayFab</span>
+                        </div>
+                    </div>
 
-                    In addition, I played a pivotal role in improving the installation and usage of Zynga's core game engine within Unity, resulting in a 50% increase in efficiency.
-                    Furthermore, I have undertaken personal projects utilizing Unreal Engine and C++, further refining my skills in game development.
-                </p>
+                    <div class="stack-card reveal">
+                        <span class="stack-kicker">02</span>
+                        <h3>Cloud, Docker &amp; CI/CD</h3>
+                        <div class="pill-list">
+                            <span>Docker</span>
+                            <span>Docker Compose</span>
+                            <span>Linux / ARM64</span>
+                            <span>AWS ECS Fargate</span>
+                            <span>AWS RDS &amp; ECR</span>
+                            <span>GitHub Actions</span>
+                            <span>Jenkins</span>
+                            <span>Git</span>
+                        </div>
+                    </div>
+
+                    <div class="stack-card reveal">
+                        <span class="stack-kicker">03</span>
+                        <h3>Testing, Architecture &amp; Security</h3>
+                        <div class="pill-list">
+                            <span>xUnit</span>
+                            <span>Dependency Injection</span>
+                            <span>SOLID</span>
+                            <span>HTTP Resilience</span>
+                            <span>Fail-Closed Auth</span>
+                            <span>Least Privilege</span>
+                            <span>AI-Assisted Workflows</span>
+                        </div>
+                    </div>
+
+                    <div class="stack-card reveal">
+                        <span class="stack-kicker">04</span>
+                        <h3>Languages &amp; Internal Tooling</h3>
+                        <div class="pill-list">
+                            <span>C# (Daily Driver)</span>
+                            <span>C++</span>
+                            <span>Python</span>
+                            <span>Go (Foundational)</span>
+                            <span>Internal SDKs &amp; Tools</span>
+                            <span>MVVM / UI Toolkit</span>
+                            <span>Unity3D</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>    
-    <section id="contact" class="animated">
-        <div class="container">
-            <h2>Contact Me</h2>
-            <p>If you'd like to collaborate or have any questions, feel free to reach out.</p>
-            <div class="contact-links">
-                <a href="https://danielmontesgil.github.io/danielmontesgil.github.io/src/docs/Daniel_Montes_CV.pdf" class="contact-button" download="Daniel_Montes_CV.pdf">
-                    <img src="src/icons/download-icon.svg" alt="Download CV">
-                </a>
-                <a href="https://www.linkedin.com/in/danielmontesgil/" target="_blank" class="contact-button">
-                    <img src="src/icons/linkedin-icon.svg" alt="LinkedIn">
-                </a>
-                <a href="https://github.com/Danielmontesgil" target="_blank" class="contact-button">
-                    <img src="src/icons/github-icon.svg" alt="GitHub">
-                </a>
+        </section>
+
+        <!-- OTHER SELECTED WORK -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Selected Work &amp; Repositories</span>
+                    <h2>Other Projects</h2>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="project-tile reveal">
+                        <div class="project-tile-head">
+                            <span class="project-year">Zynga · 2022–Present</span>
+                            <span class="project-tag">Internal SDK</span>
+                        </div>
+                        <h3>Zynga Core SDK (ZDK)</h3>
+                        <p>Core C# distribution tooling, compliance packages (Age Gate), memory profiling fixes, and automated Jenkins/Python release pipelines serving 23+ game studios.</p>
+                        <div class="mini-tags">
+                            <span>C#</span><span>Python</span><span>Jenkins</span><span>Unit Tests</span>
+                        </div>
+                    </article>
+
+                    <article class="project-tile reveal">
+                        <div class="project-tile-head">
+                            <span class="project-year">PikPok · 2021</span>
+                            <span class="project-tag">Migration</span>
+                        </div>
+                        <h3>Rival Stars Basketball — C++ to C#</h3>
+                        <p>Assisted in migrating and porting an existing production C++ codebase to C#, focusing on maintainability, feature parity, and cross-platform stability.</p>
+                        <div class="mini-tags">
+                            <span>C++</span><span>C#</span><span>Codebase Porting</span>
+                        </div>
+                    </article>
+
+                    <article class="project-tile reveal">
+                        <div class="project-tile-head">
+                            <span class="project-year">Open Source</span>
+                            <a href="https://github.com/Danielmontesgil/Architecture-Projects" target="_blank" rel="noopener noreferrer" class="tile-link">GitHub ↗</a>
+                        </div>
+                        <h3>Architecture Projects</h3>
+                        <p>Modular C# architecture explorations covering Dependency Injection, decoupled patterns, and testable service boundaries.</p>
+                        <div class="mini-tags">
+                            <span>C#</span><span>SOLID</span><span>Architecture</span>
+                        </div>
+                    </article>
+
+                    <article class="project-tile reveal">
+                        <div class="project-tile-head">
+                            <span class="project-year">Open Source</span>
+                            <a href="https://github.com/Danielmontesgil/UnrealCommonUI" target="_blank" rel="noopener noreferrer" class="tile-link">GitHub ↗</a>
+                        </div>
+                        <h3>Unreal Common UI</h3>
+                        <p>C++ and Unreal Engine UI system exploration focused on modular UMG / Common UI patterns and cross-input navigation.</p>
+                        <div class="mini-tags">
+                            <span>C++</span><span>Unreal Engine</span><span>UI Systems</span>
+                        </div>
+                    </article>
+                </div>
             </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section section-contact">
+            <div class="container">
+                <div class="contact-box reveal">
+                    <span class="eyebrow">Get in Touch</span>
+                    <h2>Let's talk engineering.</h2>
+                    <p>
+                        Looking for a committed C#/.NET Software Engineer for backend, internal tooling, or cloud roles in Germany (Remote EU / Hybrid Baden-Württemberg)? I'd love to connect.
+                    </p>
+                    <div class="contact-actions">
+                        <button type="button" class="btn btn-primary" id="copyEmailBtn" data-email="dmontesgil@gmail.com">
+                            Copy dmontesgil@gmail.com
+                        </button>
+                        <a href="src/docs/Daniel_Montes_Gil_CV.pdf" class="btn btn-secondary" download="Daniel_Montes_Gil_CV.pdf">
+                            Download CV (PDF)
+                        </a>
+                        <a href="https://www.linkedin.com/in/danielmontesgil/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            LinkedIn ↗
+                        </a>
+                        <a href="https://github.com/Danielmontesgil" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            GitHub ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>© <span id="currentYear"></span> Daniel Montes Gil · Emmendingen, Germany</span>
+            <span class="footer-note">Built with semantic HTML, CSS &amp; vanilla JS</span>
         </div>
-    </section>
-    <footer id="footer">
-        <p>&copy; <span id="currentYear"></span> Daniel Montes Gil - dmontesgil@gmail.com <br> All rights reserved.</p>
     </footer>
+
     <script src="js/scripts.js"></script>
 </body>
 </html>
