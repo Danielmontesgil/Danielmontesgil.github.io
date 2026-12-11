@@ -58,7 +58,7 @@
             <div class="container">
                 <div class="status-pill reveal">
                     <span class="pulse-dot" aria-hidden="true"></span>
-                    <span>Based in Emmendingen, Germany · Open to Remote Germany / EU &amp; Hybrid BW</span>
+                    <span>Emmendingen, Germany · Open to Remote Germany / EU &amp; Hybrid Baden-Württemberg</span>
                 </div>
 
                 <h1 class="hero-title reveal">
@@ -97,10 +97,10 @@
                         <div class="badge-row">
                             <span class="badge badge-accent">.NET 9 Minimal API</span>
                             <span class="badge">PostgreSQL 16 + EF Core</span>
-                            <span class="badge">Docker / ARM64</span>
+                            <span class="badge">Docker &amp; Linux</span>
                             <span class="badge">AWS ECS Fargate &amp; RDS</span>
-                            <span class="badge">Google Gemini JSON</span>
-                            <span class="badge">25 xUnit Tests</span>
+                            <span class="badge">Applied AI (Gemini)</span>
+                            <span class="badge">xUnit &amp; GitHub Actions CI</span>
                         </div>
                         <a href="https://github.com/Danielmontesgil/JobPulse-AI" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
                             View Source on GitHub ↗
@@ -109,30 +109,30 @@
 
                     <!-- Architecture Pipeline Diagram -->
                     <div class="arch-diagram" aria-label="JobPulse-AI System Architecture">
-                        <div class="arch-label">System Architecture · PeriodicTimer BackgroundService (24/7)</div>
+                        <div class="arch-label">Automated Ingestion, Classification &amp; Alert Pipeline</div>
                         <div class="arch-flow">
                             <div class="arch-node">
                                 <span class="arch-step">01 · INGEST</span>
-                                <strong>IJobSource Providers</strong>
+                                <strong>Multi-Source APIs</strong>
                                 <p>Arbeitnow · Remotive · Himalayas<br>Typed HttpClients + SQL dedup</p>
                             </div>
                             <div class="arch-arrow" aria-hidden="true">→</div>
                             <div class="arch-node">
                                 <span class="arch-step">02 · PRE-FILTER</span>
-                                <strong>RegexTechJobFilter</strong>
-                                <p>Keywords + ExcludeKeywords<br>~90% noise cut at 0 tokens</p>
+                                <strong>Zero-Token Regex Filter</strong>
+                                <p>Keywords + exclusions<br>Cuts ~90% of noise before LLM</p>
                             </div>
                             <div class="arch-arrow" aria-hidden="true">→</div>
                             <div class="arch-node">
                                 <span class="arch-step">03 · CLASSIFY</span>
-                                <strong>GeminiJobClassifier</strong>
-                                <p>system_instruction + rubric<br>Polly retries + 3-attempt cap</p>
+                                <strong>Structured LLM Scoring</strong>
+                                <p>Gemini JSON + scoring rubric<br>Retries + persistent failure cap</p>
                             </div>
                             <div class="arch-arrow" aria-hidden="true">→</div>
                             <div class="arch-node">
                                 <span class="arch-step">04 · PERSIST &amp; NOTIFY</span>
                                 <strong>PostgreSQL → Discord</strong>
-                                <p>Partial/Composite Indexes<br>Idempotent Webhook alerts</p>
+                                <p>Indexed storage<br>Idempotent webhook alerts</p>
                             </div>
                         </div>
                     </div>
@@ -224,11 +224,9 @@
 
                 <div class="stack-grid">
                     <div class="stack-card reveal">
-                        <span class="stack-kicker">01</span>
                         <h3>Backend &amp; Databases</h3>
                         <div class="pill-list">
-                            <span>C# / .NET 9</span>
-                            <span>ASP.NET Core Minimal APIs</span>
+                            <span>ASP.NET Core (.NET 9)</span>
                             <span>Entity Framework Core</span>
                             <span>PostgreSQL</span>
                             <span>SQL &amp; Indexing</span>
@@ -238,12 +236,11 @@
                     </div>
 
                     <div class="stack-card reveal">
-                        <span class="stack-kicker">02</span>
                         <h3>Cloud, Docker &amp; CI/CD</h3>
                         <div class="pill-list">
                             <span>Docker</span>
                             <span>Docker Compose</span>
-                            <span>Linux / ARM64</span>
+                            <span>Linux</span>
                             <span>AWS ECS Fargate</span>
                             <span>AWS RDS &amp; ECR</span>
                             <span>GitHub Actions</span>
@@ -253,7 +250,6 @@
                     </div>
 
                     <div class="stack-card reveal">
-                        <span class="stack-kicker">03</span>
                         <h3>Testing, Architecture &amp; Security</h3>
                         <div class="pill-list">
                             <span>xUnit</span>
@@ -262,15 +258,13 @@
                             <span>HTTP Resilience</span>
                             <span>Fail-Closed Auth</span>
                             <span>Least Privilege</span>
-                            <span>AI-Assisted Workflows</span>
                         </div>
                     </div>
 
                     <div class="stack-card reveal">
-                        <span class="stack-kicker">04</span>
                         <h3>Languages &amp; Internal Tooling</h3>
                         <div class="pill-list">
-                            <span>C# (Daily Driver)</span>
+                            <span>C# / .NET (Daily Driver)</span>
                             <span>C++</span>
                             <span>Python</span>
                             <span>Go (Foundational)</span>
@@ -292,18 +286,6 @@
                 </div>
 
                 <div class="projects-grid">
-                    <article class="project-tile reveal">
-                        <div class="project-tile-head">
-                            <span class="project-year">Zynga · 2022–Present</span>
-                            <span class="project-tag">Internal SDK</span>
-                        </div>
-                        <h3>Zynga Core SDK (ZDK)</h3>
-                        <p>Core C# distribution tooling, compliance packages (Age Gate), memory profiling fixes, and automated Jenkins/Python release pipelines serving 23+ game studios.</p>
-                        <div class="mini-tags">
-                            <span>C#</span><span>Python</span><span>Jenkins</span><span>Unit Tests</span>
-                        </div>
-                    </article>
-
                     <article class="project-tile reveal">
                         <div class="project-tile-head">
                             <span class="project-year">PikPok · 2021</span>
@@ -374,7 +356,7 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <span>© <span id="currentYear"></span> Daniel Montes Gil · Emmendingen, Germany</span>
-            <span class="footer-note">Built with semantic HTML, CSS &amp; vanilla JS</span>
+            <span class="footer-note">Languages: English (Fluent) · Spanish (Native) · German (A2)</span>
         </div>
     </footer>
 
