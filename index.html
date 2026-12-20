@@ -96,7 +96,7 @@
                 <article class="case-study reveal">
                     <div class="case-study-head">
                         <h3>JobPulse-AI</h3>
-                        <p class="case-study-lead">Self-hosted and cloud-ready .NET 9 backend &amp; applied-AI job radar ingesting multiple public APIs, filtering noise at zero token cost, scoring matches with Gemini, and sending Discord alerts.</p>
+                        <p class="case-study-lead">Self-hosted &amp; AWS-ready .NET 9 job radar with PostgreSQL, dynamic CV matching via Gemini, and Discord alerts.</p>
                     </div>
                     <div class="case-study-top">
                         <div class="badge-row">
@@ -146,17 +146,17 @@
                         <div class="case-card">
                             <h3>Database &amp; Data Modeling</h3>
                             <ul>
-                                <li>Code-first <strong>EF Core</strong> migrations with composite <code>UNIQUE (Source, ExternalId)</code> dedup and relational <code>JobApplications</code> tracking (<code>Restrict</code> FK + <code>INNER JOIN</code> verified via <code>EXPLAIN ANALYZE</code>).</li>
-                                <li>Targeted PostgreSQL <strong>partial indexes</strong> (<code>ClassifiedAt IS NULL</code>, <code>NotifiedAt IS NULL</code>), composite <code>(MatchScore, PublishedAt)</code> index, and single-query <code>GROUP BY</code> stats (<code>/api/jobs/stats</code>).</li>
-                                <li>Dynamic <code>CandidateProfile</code> extracted from in-memory PDF uploads (<code>PdfPig</code>, 2 MB cap) with <strong>SHA-256</strong> deduplication (<code>X-Profile-Cache</code>).</li>
+                                <li><strong>EF Core &amp; PostgreSQL:</strong> composite <code>UNIQUE</code> dedup, partial indexes, and <code>Restrict</code> FK tracking.</li>
+                                <li><strong>Query optimization:</strong> <code>INNER JOIN</code> &amp; <code>GROUP BY</code> stats verified with <code>EXPLAIN ANALYZE</code>.</li>
+                                <li><strong>Dynamic CV profile:</strong> in-memory PDF parsing (<code>PdfPig</code>) with <strong>SHA-256</strong> deduplication.</li>
                             </ul>
                         </div>
                         <div class="case-card">
                             <h3>Security, Testing &amp; CI/CD</h3>
                             <ul>
-                                <li>Fail-closed <strong><code>X-Api-Key</code> Endpoint Filter</strong> (<code>FixedTimeEquals</code>) on all write &amp; profile routes, plus Gemini prompt-injection isolation and strict HTTPS Discord webhook validation.</li>
-                                <li>Dual test suites: <strong>76 offline xUnit unit tests</strong> + <strong>8 real PostgreSQL 16 integration tests</strong> (<code>Testcontainers.PostgreSql</code> + <code>WebApplicationFactory</code>) verifying migrations, constraints, and SQL queries.</li>
-                                <li>Multi-stage non-root <code>Dockerfile</code> (<code>USER app</code>), GitHub Actions CI/CD publishing immutable <strong>ARM64 images to GHCR</strong> with commit SHA traceability (<code>/api/info</code>), and pull-based auto-deploy on Raspberry Pi 5.</li>
+                                <li><strong>Fail-closed auth:</strong> constant-time <code>X-Api-Key</code> filter + Gemini prompt-injection isolation.</li>
+                                <li><strong>84 automated tests:</strong> 76 offline <strong>xUnit</strong> tests + 8 real Postgres 16 <strong>Testcontainers</strong> tests.</li>
+                                <li><strong>Automated CD:</strong> GitHub Actions publishes <strong>ARM64 images to GHCR</strong> for Raspberry Pi 5.</li>
                             </ul>
                         </div>
                     </div>
@@ -214,17 +214,17 @@
                         <div class="case-card">
                             <h3>Architecture &amp; Cross-Platform</h3>
                             <ul>
-                                <li>Component-based device capabilities (<code>IDeviceComponent</code>) with Factory &amp; Command patterns for clean extensibility.</li>
-                                <li>Thread-safe state wrapper (<code>ThreadSafeValue</code>), JSON settings persistence, and platform-specific loggers (Console &amp; Android).</li>
-                                <li>Android ARM64 packaging with OpenSSL integration and automated <code>adb</code> deployment via CMake.</li>
+                                <li><strong>Modular C++20:</strong> component-based devices (<code>IDeviceComponent</code>) with Factory &amp; Command patterns.</li>
+                                <li><strong>Thread-safe state:</strong> <code>ThreadSafeValue</code> wrapper, JSON persistence, and platform loggers.</li>
+                                <li><strong>Android ARM64:</strong> OpenSSL integration and automated <code>adb</code> deployment via CMake.</li>
                             </ul>
                         </div>
                         <div class="case-card">
                             <h3>Security Hardening &amp; Testing</h3>
                             <ul>
-                                <li>Hardened compiler &amp; linker flags: <code>-fstack-protector-strong</code>, <code>_FORTIFY_SOURCE=2</code>, Full RELRO on GCC/Clang; <code>/GS</code>, <code>/sdl</code>, <code>/guard:cf</code> on MSVC.</li>
-                                <li>Automated <strong>GoogleTest &amp; GoogleMock</strong> unit test suites covering WebSocket control, device components, thread safety, and persistence.</li>
-                                <li>Multi-language UI powered by Qt <code>LinguistTools</code> (English, Spanish, German) plus built-in network diagnostics.</li>
+                                <li><strong>Hardened builds:</strong> stack protector, <code>_FORTIFY_SOURCE=2</code>, Full RELRO (GCC/Clang) &amp; <code>/GS</code>, <code>/guard:cf</code> (MSVC).</li>
+                                <li><strong>Automated testing:</strong> <strong>GoogleTest &amp; GMock</strong> suites for WebSockets, devices, and thread safety.</li>
+                                <li><strong>i18n &amp; diagnostics:</strong> EN / ES / DE UI via Qt <code>LinguistTools</code> + built-in network diagnostics.</li>
                             </ul>
                         </div>
                     </div>
