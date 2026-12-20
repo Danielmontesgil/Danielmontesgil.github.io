@@ -26,10 +26,10 @@
             </a>
 
             <nav class="nav" id="mainNav" aria-label="Primary">
-                <a href="#featured">JobPulse-AI</a>
+                <a href="#featured">Featured</a>
                 <a href="#experience">Experience</a>
                 <a href="#stack">Tech Stack</a>
-                <a href="#projects">Projects</a>
+                <a href="#projects">Other Work</a>
                 <a href="#contact">Contact</a>
             </nav>
 
@@ -73,7 +73,7 @@
                 </p>
 
                 <div class="hero-cta reveal">
-                    <a href="#featured" class="btn btn-primary">Explore JobPulse-AI</a>
+                    <a href="#featured" class="btn btn-primary">Featured Work</a>
                     <a href="src/docs/Daniel_Montes_Gil_CV.pdf" class="btn btn-secondary" download="Daniel_Montes_Gil_CV.pdf">Download CV</a>
                     <a href="https://github.com/Danielmontesgil" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
                     <a href="https://www.linkedin.com/in/danielmontesgil/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
@@ -81,26 +81,31 @@
             </div>
         </section>
 
-        <!-- FEATURED CASE STUDY: JOBPULSE-AI -->
+        <!-- FEATURED CASE STUDIES -->
         <section id="featured" class="section">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="eyebrow">Featured Backend Case Study</span>
-                    <h2>JobPulse-AI</h2>
+                    <span class="eyebrow">Featured Case Studies</span>
+                    <h2>JobPulse-AI &amp; HomeControl</h2>
                     <p class="section-subtitle">
-                        A self-hosted and cloud-ready <strong>.NET 9</strong> backend &amp; applied-AI job radar that ingests postings from multiple public APIs, filters noise at zero token cost, ranks matches with Gemini, and pushes real-time Discord alerts.
+                        Two production-minded systems built end-to-end: a <strong>.NET 9 / PostgreSQL</strong> cloud &amp; self-hosted backend service, and a cross-platform <strong>C++20 / Qt 6</strong> smart-home client over WebSockets.
                     </p>
                 </div>
 
+                <div class="case-studies-stack">
                 <article class="case-study reveal">
+                    <div class="case-study-head">
+                        <h3>JobPulse-AI</h3>
+                        <p class="case-study-lead">Self-hosted and cloud-ready .NET 9 backend &amp; applied-AI job radar ingesting multiple public APIs, filtering noise at zero token cost, scoring matches with Gemini, and sending Discord alerts.</p>
+                    </div>
                     <div class="case-study-top">
                         <div class="badge-row">
                             <span class="badge badge-accent">.NET 9 Minimal API</span>
                             <span class="badge">PostgreSQL 16 + EF Core</span>
-                            <span class="badge">Docker &amp; Linux</span>
+                            <span class="badge">Docker &amp; GHCR ARM64 CD</span>
                             <span class="badge">AWS ECS Fargate &amp; RDS</span>
                             <span class="badge">Applied AI (Gemini)</span>
-                            <span class="badge">xUnit &amp; GitHub Actions CI</span>
+                            <span class="badge">xUnit &amp; Testcontainers</span>
                         </div>
                         <a href="https://github.com/Danielmontesgil/JobPulse-AI" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
                             View Source on GitHub ↗
@@ -114,13 +119,13 @@
                             <div class="arch-node">
                                 <span class="arch-step">01 · INGEST</span>
                                 <strong>Multi-Source APIs</strong>
-                                <p>Arbeitnow · Remotive · Himalayas<br>Typed HttpClients + SQL dedup</p>
+                                <p>Arbeitnow · Remotive · Himalayas · Jobicy<br>Typed HttpClients + SQL dedup</p>
                             </div>
                             <div class="arch-arrow" aria-hidden="true">→</div>
                             <div class="arch-node">
                                 <span class="arch-step">02 · PRE-FILTER</span>
-                                <strong>Zero-Token Regex Filter</strong>
-                                <p>Keywords + exclusions<br>Cuts ~90% of noise before LLM</p>
+                                <strong>Dynamic CV + Regex</strong>
+                                <p>PDF in RAM (SHA-256 cache)<br>Cuts ~90% of noise before LLM</p>
                             </div>
                             <div class="arch-arrow" aria-hidden="true">→</div>
                             <div class="arch-node">
@@ -132,7 +137,7 @@
                             <div class="arch-node">
                                 <span class="arch-step">04 · PERSIST &amp; NOTIFY</span>
                                 <strong>PostgreSQL → Discord</strong>
-                                <p>Indexed storage<br>Idempotent webhook alerts</p>
+                                <p>Restrict FK tracking + stats<br>Idempotent webhook alerts</p>
                             </div>
                         </div>
                     </div>
@@ -141,21 +146,90 @@
                         <div class="case-card">
                             <h3>Database &amp; Data Modeling</h3>
                             <ul>
-                                <li>Code-first <strong>EF Core</strong> migrations with composite <code>UNIQUE (Source, ExternalId)</code> deduplication.</li>
-                                <li>Targeted PostgreSQL <strong>partial indexes</strong> (<code>ClassifiedAt IS NULL</code>, <code>NotifiedAt IS NULL</code>) and composite <code>(MatchScore, PublishedAt)</code> index.</li>
-                                <li>SQL-filtered ingestion checks and lightweight <code>JobSummaryDto</code> projections with <code>AsNoTracking()</code>.</li>
+                                <li>Code-first <strong>EF Core</strong> migrations with composite <code>UNIQUE (Source, ExternalId)</code> dedup and relational <code>JobApplications</code> tracking (<code>Restrict</code> FK + <code>INNER JOIN</code> verified via <code>EXPLAIN ANALYZE</code>).</li>
+                                <li>Targeted PostgreSQL <strong>partial indexes</strong> (<code>ClassifiedAt IS NULL</code>, <code>NotifiedAt IS NULL</code>), composite <code>(MatchScore, PublishedAt)</code> index, and single-query <code>GROUP BY</code> stats (<code>/api/jobs/stats</code>).</li>
+                                <li>Dynamic <code>CandidateProfile</code> extracted from in-memory PDF uploads (<code>PdfPig</code>, 2 MB cap) with <strong>SHA-256</strong> deduplication (<code>X-Profile-Cache</code>).</li>
                             </ul>
                         </div>
                         <div class="case-card">
-                            <h3>Security &amp; Production Hardening</h3>
+                            <h3>Security, Testing &amp; CI/CD</h3>
                             <ul>
-                                <li>Fail-closed <strong><code>X-Api-Key</code> Endpoint Filter</strong> using <code>CryptographicOperations.FixedTimeEquals</code> on all <code>POST</code> routes.</li>
-                                <li>Prompt-injection isolation via Gemini <code>system_instruction</code> + <code>&lt;job_posting&gt;</code> delimiters; strict HTTPS Discord URL validation &amp; <code>allowed_mentions</code> disabled.</li>
-                                <li>Multi-stage non-root <code>Dockerfile</code> (<code>USER app</code>), private-network Postgres with <code>pg_isready</code> healthcheck, and least-privilege GitHub Actions CI.</li>
+                                <li>Fail-closed <strong><code>X-Api-Key</code> Endpoint Filter</strong> (<code>FixedTimeEquals</code>) on all write &amp; profile routes, plus Gemini prompt-injection isolation and strict HTTPS Discord webhook validation.</li>
+                                <li>Dual test suites: <strong>76 offline xUnit unit tests</strong> + <strong>8 real PostgreSQL 16 integration tests</strong> (<code>Testcontainers.PostgreSql</code> + <code>WebApplicationFactory</code>) verifying migrations, constraints, and SQL queries.</li>
+                                <li>Multi-stage non-root <code>Dockerfile</code> (<code>USER app</code>), GitHub Actions CI/CD publishing immutable <strong>ARM64 images to GHCR</strong> with commit SHA traceability (<code>/api/info</code>), and pull-based auto-deploy on Raspberry Pi 5.</li>
                             </ul>
                         </div>
                     </div>
                 </article>
+
+                <article class="case-study reveal">
+                    <div class="case-study-head">
+                        <h3>HomeControl</h3>
+                        <p class="case-study-lead">Cross-platform C++20 &amp; Qt 6/QML smart-home client for Desktop and Android (ARM64) connecting to Home Assistant over real-time WebSockets.</p>
+                    </div>
+                    <div class="case-study-top">
+                        <div class="badge-row">
+                            <span class="badge badge-accent">C++20 &amp; CMake</span>
+                            <span class="badge">Qt 6 / QML</span>
+                            <span class="badge">WebSockets (Home Assistant)</span>
+                            <span class="badge">Desktop &amp; Android ARM64</span>
+                            <span class="badge">i18n (EN / ES / DE)</span>
+                            <span class="badge">GoogleTest &amp; GMock</span>
+                        </div>
+                        <a href="https://github.com/Danielmontesgil/HomeControl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                            View Source on GitHub ↗
+                        </a>
+                    </div>
+
+                    <div class="arch-diagram" aria-label="HomeControl System Architecture">
+                        <div class="arch-label">Modular Cross-Platform Architecture</div>
+                        <div class="arch-flow">
+                            <div class="arch-node">
+                                <span class="arch-step">01 · UI &amp; I18N</span>
+                                <strong>Qt 6 / QML Client</strong>
+                                <p>Desktop &amp; Android ARM64<br>EN / ES / DE + Diagnostics UI</p>
+                            </div>
+                            <div class="arch-arrow" aria-hidden="true">→</div>
+                            <div class="arch-node">
+                                <span class="arch-step">02 · DEVICES</span>
+                                <strong>Component Model</strong>
+                                <p>Switch, Dimmer, Color, Vacuum<br>Assembled via Factory pattern</p>
+                            </div>
+                            <div class="arch-arrow" aria-hidden="true">→</div>
+                            <div class="arch-node">
+                                <span class="arch-step">03 · COMMANDS</span>
+                                <strong>State &amp; Dispatch</strong>
+                                <p>Command pattern + thread-safe<br>state &amp; JSON settings</p>
+                            </div>
+                            <div class="arch-arrow" aria-hidden="true">→</div>
+                            <div class="arch-node">
+                                <span class="arch-step">04 · TRANSPORT</span>
+                                <strong>WebSocket Bridge</strong>
+                                <p>Real-time bidirectional sync<br>with Home Assistant</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-grid">
+                        <div class="case-card">
+                            <h3>Architecture &amp; Cross-Platform</h3>
+                            <ul>
+                                <li>Component-based device capabilities (<code>IDeviceComponent</code>) with Factory &amp; Command patterns for clean extensibility.</li>
+                                <li>Thread-safe state wrapper (<code>ThreadSafeValue</code>), JSON settings persistence, and platform-specific loggers (Console &amp; Android).</li>
+                                <li>Android ARM64 packaging with OpenSSL integration and automated <code>adb</code> deployment via CMake.</li>
+                            </ul>
+                        </div>
+                        <div class="case-card">
+                            <h3>Security Hardening &amp; Testing</h3>
+                            <ul>
+                                <li>Hardened compiler &amp; linker flags: <code>-fstack-protector-strong</code>, <code>_FORTIFY_SOURCE=2</code>, Full RELRO on GCC/Clang; <code>/GS</code>, <code>/sdl</code>, <code>/guard:cf</code> on MSVC.</li>
+                                <li>Automated <strong>GoogleTest &amp; GoogleMock</strong> unit test suites covering WebSocket control, device components, thread safety, and persistence.</li>
+                                <li>Multi-language UI powered by Qt <code>LinguistTools</code> (English, Spanish, German) plus built-in network diagnostics.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+                </div>
             </div>
         </section>
 
@@ -253,6 +327,7 @@
                         <h3>Testing, Architecture &amp; Security</h3>
                         <div class="pill-list">
                             <span>xUnit</span>
+                            <span>Testcontainers</span>
                             <span>Dependency Injection</span>
                             <span>SOLID</span>
                             <span>HTTP Resilience</span>

@@ -398,7 +398,29 @@ a {
     font-size: 1rem;
 }
 
-/* Featured Case Study */
+/* Featured Case Studies */
+.case-studies-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.case-study-head {
+    margin-bottom: 1.25rem;
+}
+
+.case-study-head h3 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+}
+
+.case-study-lead {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+}
+
 .case-study {
     border: 1px solid var(--border);
     border-radius: 18px;
